@@ -257,6 +257,13 @@ legend{padding:0}
 .late li b{display:block;font-weight:600}
 .late li span{color:var(--ink-2);font-size:.875rem}
 .late .none{color:var(--muted);font-size:.9375rem;padding:10px 0 2px}
+.contact{max-width:560px;margin:28px auto 0;text-align:center;padding:24px 16px;background:var(--card);border-radius:22px;box-shadow:var(--shadow)}
+.contact h2{font-size:1.375rem;letter-spacing:-.02em}
+.contact p{margin:8px 0 16px;color:var(--muted)}
+.ct-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ct{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blue-t);color:var(--link);font-weight:600;text-decoration:none}
+.ct.main{background:var(--blue);color:#fff}
+.bij-contact #dock,.bij-contact #boss{visibility:hidden}
 .foot{max-width:1360px;margin:0 auto;padding:6px var(--gut) 36px;font-size:.8125rem;color:var(--muted)}
 
 /* ---- vaste balk onderaan (telefoon) ---- */
@@ -430,6 +437,15 @@ body.pad{padding-bottom:84px}
       </div>
     </div>
   </section>
+<section class="contact" aria-labelledby="ctH">
+    <h2 id="ctH">Wilt u dit voor uw zaak?</h2>
+    <p>Stuur Imraan een bericht of bel. Liever op een vast moment? Zet er uw dag en uur bij.</p>
+    <div class="ct-row">
+      <a class="ct main" id="wa" href="https://wa.me/32468314651?text=Dag%20Imraan%2C%20ik%20zag%20het%20voorbeeld.%20" rel="noopener">WhatsApp</a>
+      <a class="ct" href="tel:+32468314651">Bel 0468 31 46 51</a>
+      <a class="ct" href="mailto:imraan@joul.eu?subject=Voorbeeld%20gezien">Mail</a>
+    </div>
+  </section>
 </main>
 
 <p class="foot">Voorbeeld met verzonnen gegevens.</p>
@@ -562,13 +578,27 @@ kapper:{
    moved:w=>'Uw afspraak is verplaatst naar '+w+'.'+remTxt(),
    askCancel:'Ik wil mijn afspraak annuleren.',
    rem:m=>'Goedendag Lotte, morgen om '+m+' verwachten we u bij Kapsalon Lien voor knippen. Dit is een automatisch bericht van de salon.',
-   late:m=>'Uw afspraak is morgen om '+m+'. Annuleren in dit gesprek kan tot 24 uur vooraf. Zo kort van tevoren bekijkt Lien dit liever zelf. U wordt morgen teruggebeld vóór 12:00.',
+   late:m=>'Uw afspraak is morgen om '+m+'. Annuleren in dit gesprek kan tot 24 uur vooraf. Zo kort van tevoren bekijkt de zaak dit liever zelf. U wordt morgen teruggebeld vóór 12:00.',
    bossLate:m=>'Lotte V. wil de afspraak van morgen om '+m+' annuleren. Dat is binnen 24 uur. Wilt u haar terugbellen?',
    lateNote:m=>'wil morgen om '+m+' annuleren. Te laat: u belt terug.',
    lateCap:'Zo kort van tevoren verwijst de assistent door naar de zaak. U beslist zelf.'
   }}
 };
 const KEYS={garage:'garage',loodgieter:'loodgieter',installateur:'loodgieter',kapper:'kapper'};
+// ?naam=... zet de naam van de zaak in het voorbeeld (link uit onze mails). Alleen gewone tekens.
+const NAAM=(qs.get('naam')||'').replace(/[^\p{L}\p{N} .&'+-]/gu,'').trim().slice(0,40);
+function metNaam(v,oud){
+  if(typeof v==='string')return v.split(oud).join(NAAM);
+  if(typeof v==='function')return (...a)=>metNaam(v(...a),oud);
+  if(Array.isArray(v))return v.map(x=>metNaam(x,oud));
+  if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,metNaam(x,oud)]));
+  return v;
+}
+if(NAAM)Object.keys(BIZ).forEach(k=>{
+  const oud=BIZ[k].name;
+  BIZ[k]=metNaam(BIZ[k],oud);
+  BIZ[k].ini=NAAM.split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+});
 const NOW={1:[0,'10:12'],2:[0,'10:14'],3:[0,'11:05'],4:[2,'16:20'],5:[1,'9:00'],6:[1,'7:30']};
 
 /* ---------- toestand ---------- */
@@ -922,7 +952,7 @@ const SC={
     c.adv(1);
     A.patch('me',{st:'cancel'});
     c.status(B.list?'Op tijd geannuleerd.':'Op tijd geannuleerd. De plek is weer vrij.');
-    await c.say(B.list?'Uw plaatsbezoek van morgen om '+m+' is geannuleerd. Loodgieterij Maes weet het.':'Uw afspraak van morgen om '+m+' is geannuleerd. De plek komt vrij voor een andere klant.');
+    await c.say(B.list?'Uw plaatsbezoek van morgen om '+m+' is geannuleerd. '+B.name+' weet het.':'Uw afspraak van morgen om '+m+' is geannuleerd. De plek komt vrij voor een andere klant.');
     A.del('me');
     c.caption(B.list?'Op tijd annuleren kan gewoon.':'Op tijd annuleren kan gewoon. De plek is weer beschikbaar.');
   }
@@ -1032,11 +1062,18 @@ $('#stop').addEventListener('click',idleState);
 $('#nextBtn').addEventListener('click',e=>{const s=e.currentTarget.dataset.s;if(s==='tour')playTour();else playOne(+s,true)});
 $('#approve').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-checked',String(b.getAttribute('aria-checked')!=='true'))});
 
+/* zwevende kaartjes weg zodra de contactknoppen in beeld zijn */
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>document.body.classList.toggle('bij-contact',e.isIntersecting)).observe($('.contact'));
+
 /* ---------- start ---------- */
 buildCal();
 const want=KEYS[(qs.get('zaak')||'').toLowerCase()];
 if(want){biz=want;const r=$('input[name=zaak][value='+want+']');if(r)r.checked=true}
 idleState();
+if(NAAM){
+  $('h1').textContent='Zo ziet een klant van '+NAAM+' het';
+  $('#wa').href='https://wa.me/32468314651?text='+encodeURIComponent('Dag Imraan, ik zag het voorbeeld voor '+NAAM+'. ');
+}
 Object.defineProperty(window,'__demoTijd',{get:()=>Math.round(vt)});
 })();
 </script>
