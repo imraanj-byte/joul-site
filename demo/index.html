@@ -160,7 +160,9 @@ legend{padding:0}
 .send .ic{width:18px;height:18px;stroke-width:2}
 .caption{min-height:3.6em;max-width:21em;text-align:center;color:var(--ink-2);font-size:.9375rem;line-height:1.4;text-wrap:balance}
 .hint{min-height:1.3em;text-align:center;font-size:.8125rem;color:var(--muted);max-width:22em}
-.next{width:100%;max-width:340px}
+.next{width:100%;max-width:340px;display:grid;gap:10px}
+.next a{text-decoration:none;scroll-margin-bottom:14px}
+.phonecol:has(#nextWa:not([hidden])) .hint{display:none}
 
 /* ---- agenda ---- */
 .side{min-width:0;display:flex;flex-direction:column;gap:16px}
@@ -260,6 +262,10 @@ legend{padding:0}
 .contact{max-width:560px;margin:28px auto 0;text-align:center;padding:24px 16px;background:var(--card);border-radius:22px;box-shadow:var(--shadow)}
 .contact h2{font-size:1.375rem;letter-spacing:-.02em}
 .contact p{margin:8px 0 16px;color:var(--muted)}
+.contact .ct-row~p{margin:8px 0 0;font-size:.9375rem}
+.contact .pakket{padding-top:12px}
+.contact b{color:var(--ink)}
+.contact p a,.pk a{color:var(--link)}
 .ct-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .ct{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blue-t);color:var(--link);font-weight:600;text-decoration:none}
 .ct.main{background:var(--blue);color:#fff}
@@ -348,7 +354,7 @@ body.pad{padding-bottom:84px}
 
 <a class="skip" href="#hoofd">Naar de inhoud</a>
 <header class="top">
-  <a class="logo" href="./" aria-label="Joul Online Services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M10.6 4.4h5"/><path d="M15.6 4.4v8.4a5.1 5.1 0 0 1-10.2 0v-1.3"/><circle cx="10.5" cy="12.9" r="1.9" fill="currentColor" stroke="none"/></svg><span>Joul</span></a>
+  <a class="logo" href="/" aria-label="Joul Online Services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M10.6 4.4h5"/><path d="M15.6 4.4v8.4a5.1 5.1 0 0 1-10.2 0v-1.3"/><circle cx="10.5" cy="12.9" r="1.9" fill="currentColor" stroke="none"/></svg><span>Joul</span></a>
   <span class="tag">Voorbeeld</span>
 </header>
 
@@ -356,7 +362,7 @@ body.pad{padding-bottom:84px}
   <div class="rail">
     <div class="intro">
       <h1>Zo ziet uw klant het</h1>
-      <p class="lede" id="lede">Kies uw soort zaak en een situatie. U ziet het gesprek op de telefoon van de klant en tegelijk wat er in uw agenda gebeurt.</p>
+      <p class="lede">Belt er iemand terwijl u niet kunt opnemen? Dan krijgt die meteen een bericht namens uw zaak. Tik op "Speel alles af" en kijk hoe dat gaat.</p>
     </div>
 
     <fieldset class="zakenbox">
@@ -385,6 +391,7 @@ body.pad{padding-bottom:84px}
     <div class="tourbox">
       <button class="pill" id="tour" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>Speel alles af</span></button>
       <p class="pk" id="tourSm">Alle vier situaties na elkaar. U kunt pauzeren.</p>
+      <p class="pk">Dit voorbeeld is zonder geluid; het gesprek als geluidsbestand vraagt u aan via <a id="waGeluid" href="https://wa.me/32468314651?text=Dag%20Imraan%2C%20mag%20ik%20het%20voorbeeld%20als%20geluidsbestand%3F" rel="noopener">WhatsApp</a> of <a href="mailto:imraan@joul.eu?subject=Voorbeeld%20als%20geluidsbestand">mail</a>.</p>
       <div class="tour-row" id="tourRow" hidden>
         <button class="pill ghost" id="pause" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg><span id="pauseTx">Pauzeer</span></button>
         <button class="pill ghost" id="stop" type="button"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Stop</span></button>
@@ -411,7 +418,7 @@ body.pad{padding-bottom:84px}
     </div>
     <p class="caption" id="caption" aria-live="polite"></p>
     <p class="hint" id="hint"></p>
-    <div class="next" id="next" hidden><button class="pill ghost" type="button" id="nextBtn"></button></div>
+    <div class="next" id="next" hidden><a class="pill" id="nextWa" href="https://wa.me/32468314651" rel="noopener" hidden>Stuur Imraan een WhatsApp</a><button class="pill ghost" type="button" id="nextBtn"></button></div>
   </section>
 
   <section class="side" aria-label="Uw agenda">
@@ -445,6 +452,10 @@ body.pad{padding-bottom:84px}
       <a class="ct" href="tel:+32468314651">Bel 0468 31 46 51</a>
       <a class="ct" href="mailto:imraan@joul.eu?subject=Voorbeeld%20gezien">Mail</a>
     </div>
+    <p class="pakket"><b>Vangnet</b>, vanaf €159 per maand: elke gemiste oproep krijgt een bericht namens uw zaak.</p>
+    <p><b>Vangnet Agenda</b>, vanaf €249 per maand: uw klanten boeken ook zelf een afspraak.</p>
+    <p>Maandelijks opzegbaar. De eenmalige installatie ziet u vooraf in de offerte. <a href="/#prijs">Bekijk de pakketten</a></p>
+    <p>U spreekt met Imraan Joul uit Bilzen, zaakvoerder van Joul Online Services. Ondernemingsnummer 1043.708.914. <a href="/">Naar de startpagina</a></p>
   </section>
 </main>
 
@@ -997,6 +1008,8 @@ function ui(){
 function showNext(n){
   const nx=$('#next'),b=$('#nextBtn');
   if(n<LAST()){b.textContent='Volgende: '+$('.sc[data-s="'+(n+1)+'"] b').textContent;b.dataset.s=n+1}else{b.textContent='Speel alles af';b.dataset.s='tour'}
+  $('#nextWa').href=$('#wa').href;$('#nextWa').hidden=n<LAST();
+  if(n===LAST())bossEl.classList.remove('show'); // op gsm ligt die kaart anders over de knop
   nx.hidden=false;
 }
 function scrollToPhone(){
@@ -1018,7 +1031,9 @@ async function playTour(){
       await c.reset(n);await SC[n](c);await c.wait(700);
     }
     bars.forEach(b=>b.className='done');
-    if(id===runId){tourOn=false;cur=0;markScen(0);caption('Dat was alles. Kies een andere zaak of speel het nog eens af.');ui();showNext(LAST())}
+    if(id===runId){tourOn=false;cur=0;markScen(0);caption('Wilt u dit voor uw zaak? Stuur Imraan een bericht, dan bekijken we het samen.');ui();showNext(LAST());
+      // knop net onder de schermrand: in beeld schuiven, maar niet als men elders op de pagina kijkt
+      const r=$('#nextWa').getBoundingClientRect();if(r.bottom>innerHeight&&r.top<innerHeight+150)$('#nextWa').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'nearest'})}
   }catch(e){if(e!==CANCEL)throw e}
 }
 const TOURSEC={garage:[55,70],kapper:[55,70],loodgieter:[65,80]}; // gemeten tourduur (scènes 1-4, 1-6) bij normaal tempo
@@ -1038,7 +1053,7 @@ function idleState(){
   applyCompleet();
   $$('.sc').forEach(b=>{const l=(B.lbl&&B.lbl[b.dataset.s])||SCL[b.dataset.s];$('b',b).textContent=l[0];$('small',b).textContent=l[1]});
   clearAgendaNow();
-  setBizCal(B);$('#pk').textContent=B.pk;$('#approve').hidden=!!B.list;$('#lede').textContent='Kies uw soort zaak en een situatie. U ziet het gesprek op de telefoon van de klant en tegelijk wat er '+(B.list?'bij u binnenkomt.':'in uw agenda gebeurt.');
+  setBizCal(B);$('#pk').textContent=B.pk;$('#approve').hidden=!!B.list;
   late.set([]);boss.clear();
   setOwner('klant',B);chat.idle();setTyped('');
   caption('Neem er de tijd voor. Elke situatie duurt een paar seconden.');
@@ -1073,6 +1088,7 @@ idleState();
 if(NAAM){
   $('h1').textContent='Zo ziet een klant van '+NAAM+' het';
   $('#wa').href='https://wa.me/32468314651?text='+encodeURIComponent('Dag Imraan, ik zag het voorbeeld voor '+NAAM+'. ');
+  $('#waGeluid').href='https://wa.me/32468314651?text='+encodeURIComponent('Dag Imraan, mag ik het voorbeeld voor '+NAAM+' als geluidsbestand?');
 }
 Object.defineProperty(window,'__demoTijd',{get:()=>Math.round(vt)});
 })();
