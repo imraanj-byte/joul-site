@@ -391,7 +391,7 @@ body.pad{padding-bottom:84px}
     <div class="tourbox">
       <button class="pill" id="tour" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>Speel alles af</span></button>
       <p class="pk" id="tourSm">Alle vier situaties na elkaar. U kunt pauzeren.</p>
-      <p class="pk">Dit voorbeeld is zonder geluid; het gesprek als geluidsbestand vraagt u aan via <a id="waGeluid" href="https://wa.me/32468314651?text=Dag%20Imraan%2C%20mag%20ik%20het%20voorbeeld%20als%20geluidsbestand%3F" rel="noopener">WhatsApp</a> of <a href="mailto:imraan@joul.eu?subject=Voorbeeld%20als%20geluidsbestand">mail</a>.</p>
+      <p class="pk">Dit voorbeeld is zonder geluid.</p>
       <div class="tour-row" id="tourRow" hidden>
         <button class="pill ghost" id="pause" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg><span id="pauseTx">Pauzeer</span></button>
         <button class="pill ghost" id="stop" type="button"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span>Stop</span></button>
@@ -1088,7 +1088,6 @@ idleState();
 if(NAAM){
   $('h1').textContent='Zo ziet een klant van '+NAAM+' het';
   $('#wa').href='https://wa.me/32468314651?text='+encodeURIComponent('Dag Imraan, ik zag het voorbeeld voor '+NAAM+'. ');
-  $('#waGeluid').href='https://wa.me/32468314651?text='+encodeURIComponent('Dag Imraan, mag ik het voorbeeld voor '+NAAM+' als geluidsbestand?');
 }
 Object.defineProperty(window,'__demoTijd',{get:()=>Math.round(vt)});
 })();
