@@ -362,7 +362,7 @@ body.pad{padding-bottom:84px}
   <div class="rail">
     <div class="intro">
       <h1>Zo ziet uw klant het</h1>
-      <p class="lede">Belt er iemand terwijl u niet kunt opnemen? Dan krijgt die meteen een bericht namens uw zaak. Tik op "Speel alles af" en kijk hoe dat gaat.</p>
+      <p class="lede">Belt er iemand terwijl u niet kunt opnemen? Wie met een gsm belt, krijgt dan automatisch een bericht namens uw zaak. Tik op "Speel alles af" en kijk hoe dat gaat.</p>
     </div>
 
     <fieldset class="zakenbox">
@@ -452,10 +452,10 @@ body.pad{padding-bottom:84px}
       <a class="ct" href="tel:+32468314651">Bel 0468 31 46 51</a>
       <a class="ct" href="mailto:imraan@joul.eu?subject=Voorbeeld%20gezien">Mail</a>
     </div>
-    <p class="pakket"><b>Vangnet</b>, vanaf €159 per maand: elke gemiste oproep krijgt een bericht namens uw zaak.</p>
+    <p class="pakket"><b>Vangnet</b>, vanaf €159 per maand: wie met een zichtbaar gsm-nummer belt en u niet bereikt, krijgt een bericht namens uw zaak.</p>
     <p><b>Vangnet Agenda</b>, vanaf €249 per maand: uw klanten boeken ook zelf een afspraak.</p>
     <p>Maandelijks opzegbaar. De eenmalige installatie ziet u vooraf in de offerte. <a href="/#prijs">Bekijk de pakketten</a></p>
-    <p>U spreekt met Imraan Joul uit Bilzen, zaakvoerder van Joul Online Services. Ondernemingsnummer 1043.708.914. <a href="/">Naar de startpagina</a></p>
+    <p>Ik ben Imraan Joul uit Bilzen, zaakvoerder van Joul Online Services. Ondernemingsnummer 1043.708.914. <a href="/">Naar de startpagina</a></p>
   </section>
 </main>
 
@@ -597,7 +597,7 @@ kapper:{
 };
 const KEYS={garage:'garage',loodgieter:'loodgieter',installateur:'loodgieter',kapper:'kapper'};
 // ?naam=... zet de naam van de zaak in het voorbeeld (link uit onze mails). Alleen gewone tekens.
-const NAAM=(qs.get('naam')||'').replace(/[^\p{L}\p{N} .&'+-]/gu,'').trim().slice(0,40);
+const NAAM=(qs.get('naam')||'').replace(/[^\p{L}\p{N} .&'’()+-]/gu,'').trim().slice(0,40);
 function metNaam(v,oud){
   if(typeof v==='string')return v.split(oud).join(NAAM);
   if(typeof v==='function')return (...a)=>metNaam(v(...a),oud);
@@ -608,7 +608,7 @@ function metNaam(v,oud){
 if(NAAM)Object.keys(BIZ).forEach(k=>{
   const oud=BIZ[k].name;
   BIZ[k]=metNaam(BIZ[k],oud);
-  BIZ[k].ini=NAAM.split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  BIZ[k].ini=NAAM.split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)).map(w=>w.match(/[\p{L}\p{N}]/u)[0]).join('').slice(0,2).toUpperCase();
 });
 const NOW={1:[0,'10:12'],2:[0,'10:14'],3:[0,'11:05'],4:[2,'16:20'],5:[1,'9:00'],6:[1,'7:30']};
 
