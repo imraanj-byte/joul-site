@@ -42,8 +42,8 @@ test("geen jargon voor klanten (behalve juridische pagina's)", () => {
   assert.deepEqual(hits, []);
 });
 
-test("geen vervallen prijzen (€295, €750)", () => {
-  const hits = pages.filter((f) => /€\s?(295|750)\b/.test(visible(read(f))));
+test("geen vervallen prijzen (€159, €249, €295, €750)", () => {
+  const hits = pages.filter((f) => /(€|&euro;)\s?(159|249|295|750)\b|\b159 euro|"(minPrice|price)": "(159|249)"/.test(visible(read(f)) + read(f)));
   assert.deepEqual(hits, []);
 });
 

@@ -94,7 +94,7 @@ test("converter: koppen, lijsten, tabellen, vet; sluit script, formulier en verb
 test("converter: de echte startpagina geeft een bruikbaar Markdown-document", () => {
   const md = htmlToMarkdown(read("index.html"), "https://joulonlineservices.eu/");
   assert.match(md, /# Elke gemiste oproep krijgt antwoord/);
-  assert.match(md, /vanaf €159 per maand/);
+  assert.match(md, /€59 per maand/);
   assert.match(md, /\]\(https:\/\/joulonlineservices\.eu\/#contact\)/);
   assert.ok(!/<[a-z]+[ >]/.test(md), "geen HTML-resten");
 });

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <title>Vangnet: elke gemiste oproep krijgt antwoord | Joul Online Services</title>
-<meta name="description" content="Elke gemiste oproep krijgt automatisch een bericht namens uw zaak, en uw klanten boeken zelf een afspraak in uw agenda. Vanaf €159 per maand. Limburg en Vlaams-Brabant.">
+<meta name="description" content="Elke gemiste oproep krijgt automatisch een bericht namens uw zaak, voor €59 per maand. Klanten zelf laten boeken kan op aanvraag. Limburg en Vlaams-Brabant.">
 <link rel="canonical" href="https://joulonlineservices.eu/">
 <link rel="alternate" hreflang="nl-BE" href="https://joulonlineservices.eu/">
 <link rel="alternate" hreflang="x-default" href="https://joulonlineservices.eu/">
@@ -129,7 +129,7 @@
      "name": "Tienen"
     }
    ],
-   "priceRange": "vanaf €159 per maand",
+   "priceRange": "€59 per maand",
    "foundingDate": "2026-10-07",
    "identifier": {
     "@type": "PropertyValue",
@@ -149,10 +149,10 @@
       "@type": "Offer",
       "name": "Vangnet",
       "priceCurrency": "EUR",
-      "description": "Elke gemiste oproep krijgt automatisch een bericht namens uw zaak. Simpele vragen worden beantwoord. Werkt op uw bestaande nummer.",
+      "description": "Elke gemiste oproep krijgt automatisch een bericht namens uw zaak. Simpele vragen worden beantwoord. Werkt op uw bestaande nummer. 50 gemiste oproepen per maand inbegrepen, daarboven €0,50 per oproep. Eenmalige installatie €149.",
       "priceSpecification": {
        "@type": "UnitPriceSpecification",
-       "minPrice": "159",
+       "price": "59",
        "priceCurrency": "EUR",
        "unitText": "maand",
        "billingIncrement": 1
@@ -167,14 +167,7 @@
       "@type": "Offer",
       "name": "Vangnet Agenda",
       "priceCurrency": "EUR",
-      "description": "Alles van Vangnet, en klanten boeken, verplaatsen en annuleren zelf via sms of WhatsApp in de Google Agenda van de zaak, volgens de annuleerregels van de zaak.",
-      "priceSpecification": {
-       "@type": "UnitPriceSpecification",
-       "minPrice": "249",
-       "priceCurrency": "EUR",
-       "unitText": "maand",
-       "billingIncrement": 1
-      },
+      "description": "Alles van Vangnet, en klanten boeken, verplaatsen en annuleren zelf via sms of WhatsApp in de Google Agenda van de zaak, volgens de annuleerregels van de zaak. Prijs op aanvraag.",
       "itemOffered": {
        "@type": "Service",
        "name": "Afspraken boeken in uw agenda",
@@ -217,7 +210,7 @@
      "name": "Wat kost het?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Vangnet kost vanaf €159 per maand en Vangnet Agenda vanaf €249. Welk bedrag bij uw zaak past, hangt af van uw soort zaak, en u ziet het vaste bedrag vooraf in de offerte. De berichten zitten in de maandprijs. Alle bedragen zijn btw-vrij (vrijstellingsregeling kleine ondernemingen). Daarbovenop komt een eenmalige installatie, die u vooraf in de offerte ziet. Eerst krijgt u een schriftelijke offerte, en de factuur volgt pas nadat u daarop akkoord bent."
+      "text": "Vangnet kost €59 per maand, met 50 gemiste oproepen inbegrepen. Elke extra oproep kost €0,50. De eenmalige installatie van Vangnet kost €149. Vangnet Agenda is op aanvraag: de prijs hangt af van uw soort zaak en staat vooraf in de offerte. Alle bedragen zijn btw-vrij (vrijstellingsregeling kleine ondernemingen). Eerst krijgt u een schriftelijke offerte, en de factuur volgt pas nadat u daarop akkoord bent."
      }
     },
     {
@@ -375,7 +368,7 @@
 <section class="sec dark" id="rekensom">
   <div class="wrap">
     <div class="head"><p class="eyebrow" style="color:var(--on-dark-2)">De rekensom</p><h2>Wat kost een telefoon die overgaat terwijl uw handen vuil zijn?</h2><p>Schuif de waarden naar uw situatie.</p></div>
-    <div class="calc" id="calc" data-naam="Vangnet" data-prijs="159">
+    <div class="calc" id="calc" data-naam="Vangnet" data-prijs="59" data-inbegrepen="50" data-extra="0.5">
       <div class="panel">
         <div class="fld"><label for="r1">Gemiste oproepen per dag <output id="o1">2</output></label><input type="range" id="r1" min="1" max="20" value="2" step="1"></div>
         <div class="fld"><label for="r2">Daarvan een echte opdracht <output id="o2">20%</output></label><input type="range" id="r2" min="5" max="70" value="20" step="5"></div>
@@ -386,11 +379,11 @@
         <span class="k">Gemiste omzet per maand</span>
         <div class="big" id="big" aria-live="polite">&euro;&nbsp;2.200</div>
         <p>Niet elke beller is voorgoed weg: een deel belt terug. Telt u maar de helft, dan is dat <b id="helft">&euro;&nbsp;1.100</b> per maand.</p>
-        <div class="bep"><span>Het maandbedrag is terugverdiend vanaf</span><b id="bep">2 opdrachten</b></div>
+        <div class="bep"><span>Het maandbedrag is terugverdiend vanaf</span><b id="bep">1 opdracht</b></div>
         <div class="split">
-          <div><span>Wat Vangnet kost</span><b>vanaf €159 per maand</b></div>
+          <div><span>Wat Vangnet kost</span><b id="vnkost">€59 per maand</b></div>
         </div>
-        <p class="calc-fine">Daarbovenop komt een eenmalige installatie, die u vooraf in de offerte ziet.</p>
+        <p class="calc-fine">50 gemiste oproepen per maand zijn inbegrepen, elke extra oproep kost €0,50. Daarbovenop komt een eenmalige installatie van €149.</p>
         <button class="copy" id="copyCalc" type="button">Kopieer deze rekensom</button>
       </div>
     </div>
@@ -405,11 +398,12 @@
         <div class="who">
           <h3>Vangnet</h3>
           <p class="kicker">Gemiste oproepen opvolgen</p>
-          <div class="bedrag"><small class="v">vanaf</small>€159<small class="per"> per maand</small></div>
+          <div class="bedrag">€59<small class="per"> per maand</small></div>
         </div>
         <div class="what">
           <p>Elke gemiste oproep krijgt automatisch een bericht namens uw zaak. De assistent beantwoordt simpele vragen, zoals uw openingsuren en uw adres, en laat u weten wie er belde en wat er gevraagd werd.</p>
           <ul class="ticks">
+            <li>50 gemiste oproepen per maand inbegrepen, elke extra oproep kost €0,50</li>
             <li>Automatisch een bericht na elke gemiste oproep</li>
             <li>Simpele vragen beantwoord met wat u vooraf instelde</li>
             <li>Een overzicht van wie er belde en wat er gevraagd werd</li>
@@ -422,7 +416,7 @@
         <div class="who">
           <h3>Vangnet Agenda</h3>
           <p class="kicker">Klanten boeken zelf</p>
-          <div class="bedrag"><small class="v">vanaf</small>€249<small class="per"> per maand</small></div>
+          <div class="bedrag">Op aanvraag</div>
         </div>
         <div class="what">
           <p class="plus">Alles van Vangnet, plus:</p>
@@ -452,7 +446,7 @@
         </div>
       </article>
     </div>
-    <p class="prices-note">De prijzen zijn 'vanaf'-bedragen: welk bedrag bij uw zaak past, hangt af van uw soort zaak, en u ziet het vaste bedrag vooraf in de offerte. Daarbovenop komt een eenmalige installatie, die u vooraf in de offerte ziet. De berichten zitten in de maandprijs en vertrekken vanaf een vast Belgisch nummer dat aan uw zaak gekoppeld blijft.</p>
+    <p class="prices-note">De eenmalige installatie van Vangnet kost €149. Vangnet Agenda en Vangnet Compleet zijn op aanvraag: de maandprijs en de installatie staan vooraf in uw offerte. De berichten zelf zitten in de prijs, ook bij een extra oproep. Ze vertrekken vanaf een vast Belgisch nummer dat aan uw zaak gekoppeld blijft.</p>
     <p class="prices-cta"><a class="pill lg" href="/demo/">Bekijk het voorbeeld</a></p>
   </div>
 </section>
@@ -521,7 +515,7 @@
 <section class="sec" id="vragen">
   <div class="wrap">
     <div class="head"><p class="eyebrow">Veelgestelde vragen</p><h2>Wat zaakvoerders ons als eerste vragen.</h2><p>Staat uw vraag er niet bij? Stel ze gerust hieronder. Imraan antwoordt u persoonlijk.</p></div>
-    <div class="faq"><details><summary>Welk pakket past bij mij?</summary><p>Mist u vooral oproepen, begin dan met Vangnet. Wilt u dat klanten zelf een afspraak boeken, kies dan Vangnet Agenda. Voor herinneringen de dag ervoor bestaat Vangnet Compleet, op aanvraag.</p></details><details><summary>Wat kost het?</summary><p>Vangnet kost vanaf €159 per maand en Vangnet Agenda vanaf €249. Welk bedrag bij uw zaak past, hangt af van uw soort zaak, en u ziet het vaste bedrag vooraf in de offerte. De berichten zitten in de maandprijs. Alle bedragen zijn btw-vrij (vrijstellingsregeling kleine ondernemingen). Daarbovenop komt een eenmalige installatie, die u vooraf in de offerte ziet. Eerst krijgt u een schriftelijke offerte, en de factuur volgt pas nadat u daarop akkoord bent.</p></details><details><summary>Moet ik mijn telefoonnummer veranderen?</summary><p>Nee. Uw klanten blijven exact hetzelfde nummer bellen. Bij uw telefoonprovider komt één doorschakeling te staan: neemt u binnen twintig seconden niet op, of is uw lijn bezet, dan vertrekt het bericht. Neemt u wel op, dan gebeurt er niets.</p></details><details><summary>Ik wil niet dat een machine met mijn klanten praat.</summary><p>Terecht. Uw klant weet daarom dat hij met een automatische assistent van uw zaak schrijft. De assistent doet alleen wat u vooraf instelt: laten weten dat u de oproep gezien hebt, simpele vragen beantwoorden en afspraken boeken binnen uw regels. Zodra het over een prijs, een probleem of een klacht gaat, komt u erin. De eerste maand leest u elk gesprek mee. Wat u niet goed vindt, halen we eruit.</p></details><details><summary>Wat als ik al een agenda of een secretariaat heb?</summary><p>Een secretariaat blijft gewoon bestaan. Een Google Agenda is precies waar de afspraken in komen: de assistent schrijft in uw eigen agenda en kijkt daarin vlak voordat hij een afspraak zet. Het eerste pakket raakt uw agenda niet aan. Het vangt de mensen op die er nooit in geraken omdat er niemand opnam.</p></details><details><summary>Werkt het ook met mijn afsprakenprogramma?</summary><p>Voor boeken hebben we uw Google Agenda nodig. Gebruikt u een eigen boekingsprogramma, dan zeggen we dat liever vooraf. Het eerste pakket, gemiste oproepen opvolgen, hangt niet van uw agenda af.</p></details><details><summary>Wat gebeurt er met de gegevens van mijn klanten?</summary><p>Wij werken met Europese en Amerikaanse leveranciers, onder een verwerkersovereenkomst en de Europese standaardclausules. Uw agenda blijft bij Google en van u. WhatsApp loopt via Meta. Meta kan berichten ook buiten Europa verwerken, onder Europese regels. Wilt u dat niet, dan gebruiken we sms. U krijgt een lijst van alle leveranciers die uw gegevens zien, met het land van elk, en in de verwerkersovereenkomst staat elke partij met naam. Bij een afspraak gaat het om naam, nummer, tijdstip en dienst. De assistent vraagt nooit naar de reden van het bezoek.</p></details><details><summary>Wat als de assistent iets fout boekt?</summary><p>Daarom keurt u de eerste maand elke afspraak zelf goed. De assistent kijkt vlak voor het boeken in uw agenda en vraagt het aan u als hij twijfelt. Een afspraak staat in uw eigen agenda, dus u kan ze daar altijd aanpassen of wissen.</p></details><details><summary>Kan ik de assistent stoppen?</summary><p>Ja. Eén bericht van u en de assistent stopt: geen berichten meer, geen wijzigingen in uw agenda. Uw agenda kan u ook zelf loskoppelen, in Google. Typt een klant STOP, dan krijgt die klant geen berichten meer van de dienst.</p></details><details><summary>En als het misgaat?</summary><p>Dan valt het terug op wat u vandaag al hebt: een telefoon die overgaat. U verliest niets wat u nu niet al verliest. Ik kijk regelmatig na of de berichten van de dag ervoor vertrokken zijn. Loopt er iets mis, dan hoort u dat van mij en niet van een klant.</p></details><details><summary>Ziet mijn klant de naam van mijn zaak op zijn scherm?</summary><p>Op het scherm staat een vast nummer. De naam van uw zaak staat in de eerste zin van het bericht. Het nummer blijft hetzelfde, dus vaste klanten herkennen het na verloop van tijd.</p></details><details><summary>Hoeveel werk is het voor mij?</summary><p>Eén intakeformulier dat u zelf op uw gsm invult: uw openingsuren, uw diensten met de duur ervan, uw annuleerregel en de vragen die klanten altijd stellen. Daarna een testronde. Verder niets.</p></details><details><summary>Zit ik vast aan een lang contract?</summary><p>Nee. Het is maandelijks opzegbaar, zonder jaarcontract en zonder afkoopsom. U zegt op per e-mail. De precieze opzegtermijn staat in de algemene voorwaarden.</p></details><details><summary>Voor wie is dit bedoeld?</summary><p>Voor lokale zaken in Limburg en Vlaams-Brabant die zonder assistent werken: loodgieters, elektriciens, dakwerkers, garages, kappers en schoonheidssalons. Voor boeken werkt uw zaak met een Google Agenda.</p></details></div>
+    <div class="faq"><details><summary>Welk pakket past bij mij?</summary><p>Mist u vooral oproepen, begin dan met Vangnet. Wilt u dat klanten zelf een afspraak boeken, kies dan Vangnet Agenda. Voor herinneringen de dag ervoor bestaat Vangnet Compleet, op aanvraag.</p></details><details><summary>Wat kost het?</summary><p>Vangnet kost €59 per maand, met 50 gemiste oproepen inbegrepen. Elke extra oproep kost €0,50. De eenmalige installatie van Vangnet kost €149. Vangnet Agenda is op aanvraag: de prijs hangt af van uw soort zaak en staat vooraf in de offerte. Alle bedragen zijn btw-vrij (vrijstellingsregeling kleine ondernemingen). Eerst krijgt u een schriftelijke offerte, en de factuur volgt pas nadat u daarop akkoord bent.</p></details><details><summary>Moet ik mijn telefoonnummer veranderen?</summary><p>Nee. Uw klanten blijven exact hetzelfde nummer bellen. Bij uw telefoonprovider komt één doorschakeling te staan: neemt u binnen twintig seconden niet op, of is uw lijn bezet, dan vertrekt het bericht. Neemt u wel op, dan gebeurt er niets.</p></details><details><summary>Ik wil niet dat een machine met mijn klanten praat.</summary><p>Terecht. Uw klant weet daarom dat hij met een automatische assistent van uw zaak schrijft. De assistent doet alleen wat u vooraf instelt: laten weten dat u de oproep gezien hebt, simpele vragen beantwoorden en afspraken boeken binnen uw regels. Zodra het over een prijs, een probleem of een klacht gaat, komt u erin. De eerste maand leest u elk gesprek mee. Wat u niet goed vindt, halen we eruit.</p></details><details><summary>Wat als ik al een agenda of een secretariaat heb?</summary><p>Een secretariaat blijft gewoon bestaan. Een Google Agenda is precies waar de afspraken in komen: de assistent schrijft in uw eigen agenda en kijkt daarin vlak voordat hij een afspraak zet. Het eerste pakket raakt uw agenda niet aan. Het vangt de mensen op die er nooit in geraken omdat er niemand opnam.</p></details><details><summary>Werkt het ook met mijn afsprakenprogramma?</summary><p>Voor boeken hebben we uw Google Agenda nodig. Gebruikt u een eigen boekingsprogramma, dan zeggen we dat liever vooraf. Het eerste pakket, gemiste oproepen opvolgen, hangt niet van uw agenda af.</p></details><details><summary>Wat gebeurt er met de gegevens van mijn klanten?</summary><p>Wij werken met Europese en Amerikaanse leveranciers, onder een verwerkersovereenkomst en de Europese standaardclausules. Uw agenda blijft bij Google en van u. WhatsApp loopt via Meta. Meta kan berichten ook buiten Europa verwerken, onder Europese regels. Wilt u dat niet, dan gebruiken we sms. U krijgt een lijst van alle leveranciers die uw gegevens zien, met het land van elk, en in de verwerkersovereenkomst staat elke partij met naam. Bij een afspraak gaat het om naam, nummer, tijdstip en dienst. De assistent vraagt nooit naar de reden van het bezoek.</p></details><details><summary>Wat als de assistent iets fout boekt?</summary><p>Daarom keurt u de eerste maand elke afspraak zelf goed. De assistent kijkt vlak voor het boeken in uw agenda en vraagt het aan u als hij twijfelt. Een afspraak staat in uw eigen agenda, dus u kan ze daar altijd aanpassen of wissen.</p></details><details><summary>Kan ik de assistent stoppen?</summary><p>Ja. Eén bericht van u en de assistent stopt: geen berichten meer, geen wijzigingen in uw agenda. Uw agenda kan u ook zelf loskoppelen, in Google. Typt een klant STOP, dan krijgt die klant geen berichten meer van de dienst.</p></details><details><summary>En als het misgaat?</summary><p>Dan valt het terug op wat u vandaag al hebt: een telefoon die overgaat. U verliest niets wat u nu niet al verliest. Ik kijk regelmatig na of de berichten van de dag ervoor vertrokken zijn. Loopt er iets mis, dan hoort u dat van mij en niet van een klant.</p></details><details><summary>Ziet mijn klant de naam van mijn zaak op zijn scherm?</summary><p>Op het scherm staat een vast nummer. De naam van uw zaak staat in de eerste zin van het bericht. Het nummer blijft hetzelfde, dus vaste klanten herkennen het na verloop van tijd.</p></details><details><summary>Hoeveel werk is het voor mij?</summary><p>Eén intakeformulier dat u zelf op uw gsm invult: uw openingsuren, uw diensten met de duur ervan, uw annuleerregel en de vragen die klanten altijd stellen. Daarna een testronde. Verder niets.</p></details><details><summary>Zit ik vast aan een lang contract?</summary><p>Nee. Het is maandelijks opzegbaar, zonder jaarcontract en zonder afkoopsom. U zegt op per e-mail. De precieze opzegtermijn staat in de algemene voorwaarden.</p></details><details><summary>Voor wie is dit bedoeld?</summary><p>Voor lokale zaken in Limburg en Vlaams-Brabant die zonder assistent werken: loodgieters, elektriciens, dakwerkers, garages, kappers en schoonheidssalons. Voor boeken werkt uw zaak met een Google Agenda.</p></details></div>
   </div>
 </section>
 

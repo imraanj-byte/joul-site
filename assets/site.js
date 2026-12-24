@@ -31,6 +31,10 @@
     var calcEl = $('#calc');
     var prijs = parseFloat(String((calcEl && calcEl.getAttribute('data-prijs')) || '').replace(',', '.'));
     var heeftPrijs = isFinite(prijs) && prijs > 0;
+    /* zoveel gemiste oproepen per maand zitten in de prijs; daarboven betaalt men per oproep */
+    var inbegrepen = parseFloat((calcEl && calcEl.getAttribute('data-inbegrepen')) || '0') || 0;
+    var perExtra = parseFloat((calcEl && calcEl.getAttribute('data-extra')) || '0') || 0;
+    var eurKost = function (v) { return new Intl.NumberFormat('nl-BE', { style: 'currency', currency: 'EUR', minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: v % 1 ? 2 : 0 }).format(v).replace(/\s/g, ''); };
     var pakketNaam = (calcEl && calcEl.getAttribute('data-naam')) || 'Het eerste pakket';
     var bepRij = $('.bep');
     if (!heeftPrijs && bepRij) bepRij.hidden = true;
@@ -40,14 +44,16 @@
       $('#o2').textContent = Math.round(conv * 100) + '%';
       $('#o3').textContent = eurNb(val);
       $('#o4').textContent = dagen;
-      var m = miss * conv * val * dagen;
+      var m = miss * conv * val * dagen, kost = prijs;
       $('#big').textContent = eurNb(m);
       $('#helft').textContent = eurNb(m / 2);
       if (heeftPrijs) {
-        var n = Math.max(1, Math.ceil(prijs / (val || 1)));
+        kost = prijs + (perExtra ? Math.max(0, miss * dagen - inbegrepen) * perExtra : 0);
+        var n = Math.max(1, Math.ceil(kost / (val || 1)));
+        if ($('#vnkost')) $('#vnkost').textContent = eurKost(kost) + ' per maand';
         $('#bep').textContent = n + (n === 1 ? ' opdracht' : ' opdrachten');
       }
-      laatste = { miss: miss, conv: Math.round(conv * 100), val: val, dagen: dagen, maand: eur.format(m), helft: eur.format(m / 2) };
+      laatste = { miss: miss, conv: Math.round(conv * 100), val: val, dagen: dagen, maand: eur.format(m), helft: eur.format(m / 2), kost: eurKost(kost) };
     };
     [r1, r2, r3, r4].forEach(function (el) { el.addEventListener('input', calc); });
     calc();
@@ -58,7 +64,7 @@
         laatste.miss + ' gemiste oproepen per dag, ' + laatste.conv + '% wordt een opdracht, ' +
         eur.format(laatste.val) + ' per opdracht, ' + laatste.dagen + ' werkdagen per maand\n' +
         'Gemiste omzet: ' + laatste.maand + ' per maand, de helft daarvan is ' + laatste.helft + '\n' +
-        (heeftPrijs ? pakketNaam + ': vanaf ' + eur.format(prijs) + ' per maand, btw-vrij (vrijstellingsregeling kleine ondernemingen). ' : '') +
+        (heeftPrijs ? pakketNaam + ': ' + laatste.kost + ' per maand, btw-vrij (vrijstellingsregeling kleine ondernemingen), plus een eenmalige installatie van €149. ' : '') +
         'Joul Online Services, imraan@joul.eu';
       var klaar = function () {
         var oud = knop.textContent; knop.textContent = 'Gekopieerd';
