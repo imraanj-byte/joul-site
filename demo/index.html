@@ -69,6 +69,10 @@ legend{padding:0}
 .zaak:has(input:checked) .ic{color:var(--blue)}
 .zaak:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
 .zaak:hover{border-color:var(--line)}
+.zaken.pakket{grid-template-columns:repeat(2,1fr);margin-top:8px}
+.pakket .zaak{min-height:46px}
+.sms .late,.sms .b .t .ic{display:none}
+.sms .scen,.sms .below{display:grid;grid-template-columns:minmax(0,1fr)}
 .pk{margin:10px 0 0;font-size:.8125rem;line-height:1.35;color:var(--muted)}
 
 /* situaties */
@@ -372,6 +376,10 @@ body.pad{padding-bottom:84px}
         <label class="zaak"><input type="radio" name="zaak" value="loodgieter"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><span>Loodgieter</span></label>
         <label class="zaak"><input type="radio" name="zaak" value="kapper"><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg><span>Kapper</span></label>
       </div>
+      <div class="zaken pakket" id="pakketten" role="radiogroup" aria-label="Welk pakket wilt u zien?">
+        <label class="zaak"><input type="radio" name="pakket" value="sms" checked><span>Vangnet</span></label>
+        <label class="zaak"><input type="radio" name="pakket" value="agenda"><span>Vangnet Agenda</span></label>
+      </div>
       <p class="pk" id="pk"></p>
     </fieldset>
 
@@ -385,7 +393,7 @@ body.pad{padding-bottom:84px}
         <button class="sc" type="button" data-s="5" aria-pressed="false" hidden><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><b>Herinnering</b><small>De dag ervoor</small></button>
         <button class="sc" type="button" data-s="6" aria-pressed="false" hidden><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><b>Ochtendlijstje</b><small>Voor u, om 07:30</small></button>
       </div>
-      <label class="opt"><input type="checkbox" id="compleet"><span>Toon ook Vangnet Compleet (op aanvraag): herinnering en ochtendlijstje</span></label>
+      <label class="opt" id="optCompleet"><input type="checkbox" id="compleet"><span>Toon ook Vangnet Compleet (op aanvraag): herinnering en ochtendlijstje</span></label>
     </div>
 
     <div class="tourbox">
@@ -435,7 +443,7 @@ body.pad{padding-bottom:84px}
     <div class="below">
       <div class="card boss" id="boss">
         <h3>Uw telefoon</h3>
-        <p class="sub">Zo ziet u het zelf, op WhatsApp</p>
+        <p class="sub" id="bossSub">Zo ziet u het zelf, op WhatsApp</p>
         <div class="bbody" id="bossBody"></div>
       </div>
       <div class="card late" id="lateCard">
@@ -526,6 +534,20 @@ garage:{
    lateNote:m=>'wil morgen om '+m+' annuleren. Te laat: u belt terug.',
    lateCap:'De assistent leest de regel van uw zaak voor. Over uitzonderingen beslist u zelf.'
   }},
+// Garage met het pakket Vangnet: één verhaal, alleen sms. De teksten volgen wat het pakket echt doet:
+// de zaak krijgt nummer en reden door, de afspraak maakt ze zelf.
+garagesms:{
+  name:'Garage Peeters',kind:'Garage',ini:'GP',icon:'i-wrench',phone:'089 00 12 00',
+  p:{name:'0470 00 12 34'},open:[8,17],closed:[],tag:'',dur:45,list:true,sms:true,
+  pk:'Dit voorbeeld toont Vangnet: wie met een zichtbaar gsm-nummer belt, krijgt een sms namens uw garage. U belt zelf terug.',
+  lbl:{1:['Gemiste oproep','Sms, antwoord en bericht aan u']},
+  base:[],offerBook:[],offerMove:[],pickBook:0,pickMove:0,appt:{},lateSeed:[],
+  t:{
+   hello:'Dag, hier de automatische assistent van Garage Peeters. We zagen uw oproep, maar we liggen onder een wagen. Gaat het om een afspraak of om een auto die al bij ons staat? Laat uw naam en nummer achter, dan belt de garage u terug. Typ STOP om geen berichten meer te krijgen.',
+   answer:'Ik wil graag een afspraak voor winterbanden. Bel me gerust op dit nummer.',
+   conf:'Een afspraak maken gaat via de garage zelf. U wordt zo snel mogelijk teruggebeld.',
+   bossCall:'Terugbellen: 0470 00 12 34 (wil een afspraak maken).'
+  }},
 loodgieter:{
   name:'Loodgieterij Maes',kind:'Loodgieter',ini:'LM',icon:'i-drop',phone:'089 00 12 00',
   p:{name:'Sofie V.'},open:[8,17],closed:[],tag:'Plaatsbezoek',dur:60,intake:true,list:true,det:'Lekkage, Dorpsstraat 12 in Genk',
@@ -614,7 +636,7 @@ const NOW={1:[0,'10:12'],2:[0,'10:14'],3:[0,'11:05'],4:[2,'16:20'],5:[1,'9:00'],
 
 /* ---------- toestand ---------- */
 let runId=0,paused=false,vt=0,biz='garage',cur=0,tourOn=false,listMode=false,compleet=false;
-const LAST=()=>compleet?6:4;
+const LAST=()=>BIZ[biz].sms?1:compleet?6:4;
 const remTxt=()=>compleet?' De dag ervoor krijgt u een herinnering.':'';
 const A={ev:[],offers:[],
   get(id){return this.ev.find(e=>e.id===id)},
@@ -654,7 +676,7 @@ function highlight(d){hlEl.style.setProperty('--d',d==null?0:d);hlEl.classList.t
 const ovlEls=new Map();
 const momTxt=(e,call)=>{
   if(e.st==='cancel')return 'Geannuleerd';
-  if(call)return 'Moment: '+(e.mom||'');
+  if(call)return e.mom?'Moment: '+e.mom:'U belt zelf terug';
   const t=DAYS[e.d]+' '+dt(e.d).getDate()+' '+MONS[dt(e.d).getMonth()]+', '+hm(e.s);
   return e.st==='pending'?t+' · wacht op uw ja':e.flag?t+' · te laat: u belt terug':e.conf?t+' · klant bevestigde':t;
 };
@@ -747,9 +769,9 @@ const chat={
 function setOwner(who,B){
   const boss=who==='baas';
   $('#owner').textContent=boss?'Uw telefoon, om 07:30':'Telefoon van de klant';
-  $('#who').textContent=boss?'Uw assistent':B.name;
-  $('#sub').textContent=boss?'Voor '+B.name:'Zakelijk account';
-  $('#av').textContent=B.ini;
+  $('#who').textContent=boss?'Uw assistent':B.sms?'0460 00 12 34':B.name;
+  $('#sub').textContent=boss?'Voor '+B.name:B.sms?'Sms-bericht':'Zakelijk account';
+  $('#av').textContent=B.sms?'sms':B.ini;
 }
 function setClock(abs){$('#clock').textContent=hm(abs);const d=Math.floor(abs/1440);setToday(d,abs%1440)}
 function setTyped(s){typedEl.textContent=s;const on=s.length>0;phEl.hidden=on;caretEl.hidden=!on;sendEl.classList.toggle('on',on)}
@@ -813,7 +835,7 @@ function makeCtx(id,manual){
     const [d,t]=NOW[n];c.abs=d*1440+T(t);setClock(c.abs);
     setOwner(n===6?'baas':'klant',B);
     chat.clear();
-    if(n!==6){chat.pill('Berichten in dit gesprek komen van de automatische assistent van '+B.name+'.','note')}
+    if(n!==6&&!B.sms){chat.pill('Berichten in dit gesprek komen van de automatische assistent van '+B.name+'.','note')}
     chat.pill(dayBtn(d),'');
     chatEl.style.opacity='1';
     await c.wait(260);
@@ -897,6 +919,20 @@ const SC={
   c.pill('Gemiste oproep · '+hm(c.abs),'missed');
   c.status('Gemiste oproep van 0470 00 12 34 opgevangen.');
   await c.wait(1200);
+  if(B.sms){
+    await c.say(B.t.hello,{read:3200});
+    c.caption('De beller ziet meteen dat het bericht van een automatische assistent van uw garage komt.');
+    await c.wait(1500);
+    c.adv(2);
+    c.caption('De beller antwoordt met een sms.');
+    await c.me(B.t.answer);
+    c.adv(1);
+    await c.say(B.t.conf,{onShow:()=>{A.add({id:'me',d:0,s:0,du:30,name:'0470 00 12 34',svc:'Terugbellen',det:'Wil een afspraak maken',kind:'mine',st:'ok'});c.status('Terugbelverzoek ontvangen: 0470 00 12 34.')}});
+    boss.say(B.t.bossCall,null,hm(c.abs));
+    c.caption('U ziet welk nummer belde en waarover het gaat. U belt terug wanneer het u past.');
+    await c.wait(4500);
+    return;
+  }
   if(B.intake){
     c.caption('De klant weet meteen met wie hij praat. Hij laat achter wat er is, waar het is en wanneer u mag terugbellen.');
     const pi=await c.ask(B.t.hello,B.t.probL,{def:0});
@@ -1007,7 +1043,7 @@ function ui(){
 }
 function showNext(n){
   const nx=$('#next'),b=$('#nextBtn');
-  if(n<LAST()){b.textContent='Volgende: '+$('.sc[data-s="'+(n+1)+'"] b').textContent;b.dataset.s=n+1}else{b.textContent='Speel alles af';b.dataset.s='tour'}
+  if(n<LAST()){b.textContent='Volgende: '+$('.sc[data-s="'+(n+1)+'"] b').textContent;b.dataset.s=n+1}else{b.textContent=BIZ[biz].sms?'Speel opnieuw af':'Speel alles af';b.dataset.s='tour'}
   $('#nextWa').href=$('#wa').href;$('#nextWa').hidden=n<LAST();
   if(n===LAST())bossEl.classList.remove('show'); // op gsm ligt die kaart anders over de knop
   nx.hidden=false;
@@ -1045,10 +1081,13 @@ function applyCompleet(){
   $$('#prog i').forEach((b,i)=>{b.hidden=i>=n});
   $('#prog').style.gridTemplateColumns='repeat('+n+',1fr)';
   $('#legU').hidden=!compleet;
-  $('#tourSm').textContent='Alle '+(compleet?'zes':'vier')+' situaties na elkaar, ongeveer '+TOURSEC[biz][compleet?1:0]+' seconden. U kunt pauzeren.';
+  $('#tourSm').textContent=BIZ[biz].sms?'Van gemiste oproep tot bericht aan u, ongeveer 20 seconden. U kunt pauzeren.':'Alle '+(compleet?'zes':'vier')+' situaties na elkaar, ongeveer '+TOURSEC[biz][compleet?1:0]+' seconden. U kunt pauzeren.';
 }
 function idleState(){
   const B=BIZ[biz];
+  document.body.classList.toggle('sms',!!B.sms);
+  $('#pakketten').hidden=!biz.startsWith('garage');$('#optCompleet').hidden=!!B.sms;
+  $('#bossSub').textContent=B.sms?'Zo krijgt u het door':'Zo ziet u het zelf, op WhatsApp';
   stopAll();
   applyCompleet();
   $$('.sc').forEach(b=>{const l=(B.lbl&&B.lbl[b.dataset.s])||SCL[b.dataset.s];$('b',b).textContent=l[0];$('small',b).textContent=l[1]});
@@ -1068,7 +1107,12 @@ function idleState(){
 }
 
 /* ---------- knoppen ---------- */
-$$('input[name=zaak]').forEach(i=>i.addEventListener('change',()=>{biz=i.value;idleState()}));
+// garage kent twee verhalen: Vangnet (sms, standaard) en Vangnet Agenda
+function kiesZaak(){
+  const z=$('input[name=zaak]:checked').value;
+  biz=z==='garage'&&$('input[name=pakket]:checked').value==='sms'?'garagesms':z;
+}
+$$('input[name=zaak],input[name=pakket]').forEach(i=>i.addEventListener('change',()=>{kiesZaak();idleState()}));
 $$('.sc').forEach(b=>b.addEventListener('click',()=>playOne(+b.dataset.s,true)));
 $('#compleet').addEventListener('change',e=>{compleet=e.currentTarget.checked;idleState()});
 $('#tour').addEventListener('click',playTour);
@@ -1083,7 +1127,9 @@ if('IntersectionObserver'in window)new IntersectionObserver(([e])=>document.body
 /* ---------- start ---------- */
 buildCal();
 const want=KEYS[(qs.get('zaak')||'').toLowerCase()];
-if(want){biz=want;const r=$('input[name=zaak][value='+want+']');if(r)r.checked=true}
+const kies=(n,v)=>{$('input[name='+n+'][value='+v+']').checked=true};
+kies('zaak',want||'garage');kies('pakket',qs.get('pakket')==='agenda'?'agenda':'sms');
+kiesZaak();
 idleState();
 if(NAAM){
   $('h1').textContent='Zo ziet een klant van '+NAAM+' het';
